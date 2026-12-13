@@ -1,0 +1,24 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "The estate's shared Renovate preset. Repos extend it as github>rtkelly-labs/.github:renovate-config and keep only their own rules locally. rig's repo-governance audit checks every repo extends it and does not change rebaseWhen.",
+  "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
+  "rebaseWhen": "conflicted",
+  "osvVulnerabilityAlerts": true,
+  "packageRules": [
+    {
+      "description": "SHA-pinned GitHub Actions a week after release: minor and patch updates in one weekly grouped pull request; a major keeps a pull request of its own (separateMajorMinor), because it can break workflows.",
+      "matchManagers": ["github-actions"],
+      "groupName": "github-actions",
+      "minimumReleaseAge": "7 days",
+      "schedule": ["before 5am on monday"]
+    },
+    {
+      "description": "The estate's own actions and reusable workflows track main: consumers pin @<sha> # main and take each merge straight away, in a pull request of their own. No release age, because a branch digest has no release timestamp and would wait forever.",
+      "matchManagers": ["github-actions"],
+      "matchPackageNames": ["rtkelly-labs/**"],
+      "groupName": "rtkelly-labs actions",
+      "minimumReleaseAge": null,
+      "schedule": ["at any time"]
+    }
+  ]
+}
