@@ -6,7 +6,7 @@
   "osvVulnerabilityAlerts": true,
   "packageRules": [
     {
-      "description": "SHA-pinned GitHub Actions in one weekly grouped pull request, a week after release.",
+      "description": "SHA-pinned GitHub Actions a week after release: minor and patch updates in one weekly grouped pull request; a major keeps a pull request of its own (separateMajorMinor), because it can break workflows.",
       "matchManagers": ["github-actions"],
       "groupName": "github-actions",
       "minimumReleaseAge": "7 days",
